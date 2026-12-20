@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#4a2c2a" />
+  <title>Our Journey · 2026/27</title>
+  <meta name="description" content="Interaktive Reiseroute von Köln über Singapur nach Australien und zurück." />
+
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav shell">
+      <a class="brand" href="#top" aria-label="Startseite">OUR JOURNEY</a>
+      <div class="nav-links">
+        <a href="#map-section">Route</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#stays">Stays</a>
+      </div>
+    </nav>
+
+    <div id="top" class="hero-content shell">
+      <p class="eyebrow">27 DEC 2026 — 01 FEB 2027</p>
+      <h1>Europe → Asia → Australia</h1>
+      <p class="hero-copy">Singapore, Western Australia, South Australia & the Great Ocean Road — in one interactive journey.</p>
+
+      <div class="stats" aria-label="Reise in Zahlen">
+        <div><strong>37</strong><span>days</span></div>
+        <div><strong>7</strong><span>flights</span></div>
+        <div><strong>2,180</strong><span>km by car</span></div>
+        <div><strong>15</strong><span>stays</span></div>
+      </div>
+
+      <div class="trip-status" id="trip-status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="map-section" class="section section-map shell-wide">
+      <div class="section-heading shell">
+        <p class="eyebrow">THE ROUTE</p>
+        <h2>One trip. One map.</h2>
+        <p>Flüge sind gestrichelt, Roadtrip-Etappen folgen dem Straßennetz. Klicke auf einen Stop für Datum, Unterkunft und Links.</p>
+        <div class="map-view-switch" aria-label="Kartenausschnitt wählen">
+          <button class="active" type="button" data-map-view="world">World route</button>
+          <button type="button" data-map-view="australia">Australia road trip</button>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div id="map" aria-label="Interaktive Weltkarte der Reiseroute"></div>
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="legend-line flight"></i> Flight</span>
+          <span><i class="legend-line road"></i> Road trip</span>
+          <span><i class="legend-dot hotel"></i> Overnight</span>
+          <span><i class="legend-dot stop"></i> Stop</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section shell">
+      <div class="section-heading compact">
+        <p class="eyebrow">DAY BY DAY</p>
+        <h2>The timeline</h2>
+        <p>Die komplette Reise als chronologische Übersicht. Die aktuell relevante Etappe wird automatisch hervorgehoben.</p>
+      </div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <section id="stays" class="section section-stays">
+      <div class="shell">
+        <div class="section-heading compact">
+          <p class="eyebrow">WHERE WE STAY</p>
+          <h2>Hotels & tiny homes</h2>
+          <p>Alle bereits eingetragenen Unterkünfte. Istanbul bleibt absichtlich offen.</p>
+        </div>
+        <div id="stay-grid" class="stay-grid"></div>
+      </div>
+    </section>
+
+    <section class="section shell journal-section">
+      <div class="journal-card">
+        <div>
+          <p class="eyebrow">TRIP MEMORY</p>
+          <h2>Wombat counter</h2>
+          <p>Sehr wissenschaftliche Messgröße für den Erfolg der Reise.</p>
+        </div>
+        <div class="wombat-counter" aria-label="Wombats gesehen">
+          <span>🐾</span>
+          <strong id="wombat-count">0</strong>
+          <small>wombats spotted</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <p>Built for our 2026/27 journey.</p>
+    <p class="footer-note">Map data © OpenStreetMap contributors · Road routing via OSRM.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
